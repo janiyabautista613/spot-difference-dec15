@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Tales — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='20' fill='%23ffd166'/%3E%3Ccircle cx='44' cy='36' r='15' fill='%23ff6b9d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="moon"></span><span class="moon twin"></span></div>
+      <div>
+        <h1>Twinlight Tales</h1>
+        <p>spot the difference · six illustrated chapters</p>
+      </div>
+    </div>
+    <div id="top-actions">
+      <label id="difficulty-wrap">Mode
+        <select id="difficulty" aria-label="Difficulty">
+          <option value="cozy">Cozy · 6:00</option>
+          <option value="classic" selected>Classic · 4:00</option>
+          <option value="blitz">Blitz · 2:15</option>
+        </select>
+      </label>
+      <button id="btn-map" class="pill" type="button">Chapter map</button>
+      <button id="btn-how" class="pill" type="button">How to play</button>
+      <button id="btn-sound" class="pill" type="button" aria-pressed="false">Sound on</button>
+      <button id="btn-motion" class="pill" type="button" aria-pressed="false">Motion on</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div id="scene-title">
+      <span id="scene-place">Chapter 1 · The Coast</span>
+      <strong id="scene-name">Lantern Harbor at Dusk</strong>
+      <span id="scene-story"></span>
+    </div>
+    <div id="remaining-box">
+      <span id="remaining-number">8</span>
+      <span id="remaining-label">differences<br>remaining</span>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">Found</span><strong id="stat-found">0 / 8</strong></div>
+      <div class="stat" id="stat-timer-wrap"><span class="stat-label">Time</span><strong id="stat-timer">4:00</strong>
+        <div id="timer-bar"><div id="timer-fill"></div></div>
+      </div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span class="stat-label">Streak</span><strong id="stat-streak">—</strong></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><strong id="stat-mistakes">0</strong></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-hint" class="action hint" type="button">Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" class="action" type="button" aria-pressed="false">Magnifier</button>
+      <button id="btn-pause" class="action" type="button">Pause</button>
+      <button id="btn-restart" class="action" type="button">Restart</button>
+    </div>
+  </section>
+
+  <div id="progress-row" aria-hidden="true"><div id="progress-pips"></div><span id="toast" role="status"></span></div>
+
+  <main id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag original">Original</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="1120" height="840"></canvas>
+        <canvas id="lens-left" class="lens" width="220" height="220" hidden></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag twin">The twin</span><span class="panel-hint">…with secrets</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="1120" height="840"></canvas>
+        <canvas id="lens-right" class="lens" width="220" height="220" hidden></canvas>
+      </div>
+    </figure>
+  </main>
+
+  <footer id="controls-bar">
+    <span><kbd>Click</kbd> either picture to mark</span>
+    <span><kbd>←↑↓→</kbd> move reticle · <kbd>Enter</kbd> mark</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>M</kbd> magnifier</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span id="best-score"></span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card" role="dialog" aria-modal="true">
+      <div id="overlay-content"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main-game.js"></script>
+</body>
+</html>
